@@ -1,0 +1,20 @@
+---
+import ListPage from '../components/ListPage.astro';
+import ListSection from '../components/ListSection.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { analyses, topics } from '../data/projects';
+
+const sections = topics.map((t) => {
+  const items = analyses.filter((a) => a.topic === t.id);
+  return { ...t, items, count: items.length };
+});
+const updateFor = (href?: string) => analyses.find((a) => a.href === href);
+---
+
+<ListPage title="Analysis" intro="The work behind the headlines, by coverage and newest first. Each piece reflects prices and filings at its date." sections={sections}>
+  {sections.map((s) => (
+    <ListSection id={s.id} label={s.label}>
+      {s.items.map((a) => <ProjectCard {...a} updated={updateFor(a.updatedBy)} />)}
+    </ListSection>
+  ))}
+</ListPage>

@@ -1,0 +1,19 @@
+---
+import ListPage from '../components/ListPage.astro';
+import ListSection from '../components/ListSection.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { apps, lessons } from '../data/projects';
+
+const sections = [
+  { id: 'applications', label: 'Interactive Applications', items: apps, count: apps.length },
+  { id: 'finance-101', label: 'Finance 101', items: lessons, count: lessons.length },
+];
+---
+
+<ListPage title="Interactive & Learning" intro="Apps and lessons built to engage and explore." sections={sections}>
+  {sections.map((s) => (
+    <ListSection id={s.id} label={s.label}>
+      {s.items.map((p) => <ProjectCard {...p} />)}
+    </ListSection>
+  ))}
+</ListPage>

@@ -1,0 +1,71 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+
+interface Props {
+  title: string;
+  intro: string;
+  sections: { id: string; label: string; count: number }[];
+}
+
+const { title, intro, sections } = Astro.props;
+---
+
+<MainLayout title={`${title} - Dan McSpirit`}>
+  <div id="shell">
+    <!-- IDENTITY COLUMN -->
+    <aside class="col col-identity">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 30px;">
+        <div class="name">Dan McSpirit</div>
+        <div class="metadata">Denver, Colorado</div>
+      </div>
+
+      <h1 style="margin-bottom: 20px;">{title}</h1>
+
+      <p style="margin-bottom: 28px; color: var(--faint); font-size: 14px;">{intro}</p>
+
+      <nav class="section-nav">
+        {sections.map((s) => (
+          <a href={`#${s.id}`}><span>{s.label}</span><span class="count">{s.count}</span></a>
+        ))}
+      </nav>
+
+      <a href="/" class="lnk" style="display: inline-block; margin-top: 40px; font-size: 18px;">← Back to projects</a>
+
+      <div style="height: 46px;"></div>
+      <div class="scrollfade"></div>
+    </aside>
+
+    <!-- LIST COLUMN -->
+    <section class="col col-projects">
+      <div class="pad">
+        <slot />
+      </div>
+
+      <div class="scrollfade"></div>
+    </section>
+  </div>
+</MainLayout>
+
+<style>
+  .section-nav {
+    border-top: 1px solid var(--rule);
+  }
+
+  .section-nav a {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 14px;
+    color: var(--navy);
+    text-decoration: none;
+  }
+
+  .section-nav a:hover span:first-child {
+    text-decoration: underline;
+  }
+
+  .count {
+    color: var(--faint);
+  }
+</style>

@@ -1,0 +1,36 @@
+---
+interface Props {
+  id: string;
+  label: string;
+}
+
+const { id, label } = Astro.props;
+---
+
+<section class="list-section" id={id}>
+  <h2 class="section-title">{label}</h2>
+  <div>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .list-section {
+    max-width: 760px;
+    scroll-margin-top: 24px;
+  }
+
+  .list-section + .list-section {
+    margin-top: 64px;
+  }
+
+  .section-title {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--navy);
+    margin: 0 0 24px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+</style>
