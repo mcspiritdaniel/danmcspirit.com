@@ -72,6 +72,13 @@ export const howIWork: Project[] = [
 /** Newest first. */
 export const analyses: Analysis[] = [
   {
+    title: "IREN: Dilution",
+    href: "/iren-dilution.pdf",
+    date: "Dec 2026",
+    topic: "iren",
+    summary: "Issuing shares always dilutes ownership, but it destroys value only when the shares sell below NAV. Using my IREN NAV model, this analysis shows what selling stock near $13 to fund the build would cost holders in each scenario: ~$2 a share in the base case, ~$17–21 if GPU prices hold, while in a glut it’s the new buyers who lose. The first slice of stock costs the most, which makes prepayments and asset-backed debt the better ways to fill the gap.",
+  },
+  {
     title: "IREN: Cost of Capital",
     href: "/iren-cost-of-capital.pdf",
     date: "Dec 2026",
