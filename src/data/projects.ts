@@ -27,8 +27,8 @@ export const topics: { id: Topic; label: string }[] = [
 
 /** Analyses shown on the homepage, in this order. */
 export const featuredAnalyses = [
-  '/orcl-lease-adjusted-leverage.pdf',
   '/iren-dilution.pdf',
+  '/orcl-lease-adjusted-leverage.pdf',
   '/neoclouds-getting-to-the-other-side.pdf',
   '/eth-where-the-coins-went.pdf',
   '/meta-capex-cash-and-the-multiple.pdf',
